@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love ❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL STYLES */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc1e3);
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* LOCK SCREEN */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    backdrop-filter: blur(5px);
+    z-index: 10;
+}
+
+#lockScreen h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #ffdfef;
+}
+
+input {
+    padding: 12px 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #ff8fc3;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255,255,255,0.4);
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff5aa8;
+    transform: translateY(-3px);
+}
+
+/* MAIN CONTENT */
+#main {
+    display: none;
+    padding-top: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+/* MAIN CARD */
+#mainCard {
+    display: inline-block;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 30px;
+    box-shadow: 0 8px 20px rgba(255,255,255,0.4);
+}
+
+/* SLIDESHOW IMAGE */
+#slide {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 5px solid #ffb6d9;
+    box-shadow: 0 8px 20px rgba(255,182,217,0.6);
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+/* HEARTS ANIMATION */
+.heart {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #ff5aa8;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+    z-index: 5;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh) rotate(0deg); opacity: 0.8; }
+    to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* TINY BACKGROUND HEARTS */
+.bg-heart {
+    position: absolute;
+    color: #ffb6d9;
+    font-size: 10px;
+    animation: fall 8s linear infinite;
+    opacity: 0.7;
+    z-index: 0;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity:0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+}
+
+/* MESSAGE */
+#message {
+    font-size: 24px;
+    margin-top: 20px;
+    font-family: 'Great Vibes', cursive;
+    color: #fff;
+    text-shadow: 1px 1px 4px #ff5aa8;
+}
+
+/* LOVE LETTER */
+#letter {
+    margin: 30px auto;
+    max-width: 600px;
+    font-size: 18px;
+    border-top: 1px dashed #fff;
+    padding-top: 15px;
+    line-height: 1.5;
+    font-style: italic;
+    color: #ffe6f0;
+}
+
+/* TIMER */
+#timer {
+    margin: 15px 0;
+    font-size: 20px;
+    color: #ffe6f0;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+    <h2>Enter Password ❤️</h2>
+    <input type="password" id="pass" placeholder="Your Secret Password">
+    <button onclick="checkPass()">Unlock 💖</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+    <h1 style="font-family: 'Great Vibes', cursive; font-size: 3rem; margin-bottom: 20px; color:#ffe6f0; text-shadow: 2px 2px 6px #ff5aa8;">
+        💖 Happy 3rd Love Anniversary 💖
+    </h1>
+
+    <div id="mainCard">
+        <img id="slide" src="IMG_20260116_153643.jpg">
+        
+        <div id="timer"></div>
+        
+        <button onclick="showLove()">Click 💌</button>
+        
+        <div id="message"></div>
+    </div>
+
+    <div id="letter"></div>
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// PASSWORD
+function checkPass() {
+    let p = document.getElementById("pass").value;
+    if (p === "love123") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("main").style.display = "block";
+    } else {
+        alert("Wrong password 😢");
+    }
+}
+
+// MESSAGES
+const messages = ["I love you ❤️","You are my world 🌍","Forever yours 💖"];
+let i=0;
+function showLove() {
+    let msg = document.getElementById("message");
+    msg.innerText = messages[i];
+    i = (i+1)%messages.length;
+}
+
+// SLIDESHOW
+const imgs=["IMG_20260116_165955.jpg","IMG-20251021-WA0012 - Copy.jpg","IMG20250513073231.jpg"];
+let j=0;
+setInterval(()=>{
+    j=(j+1)%imgs.length;
+    document.getElementById("slide").src=imgs[j];
+},3000);
+
+// TIMER
+const start=new Date("2023-05-14");
+setInterval(()=>{
+    let now=new Date();
+    let d=Math.floor((now-start)/(1000*60*60*24));
+    document.getElementById("timer").innerText="Together "+d+" days ❤️";
+},1000);
+
+// HEARTS
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+
+// TYPING LETTER
+const text="These 3 years with you are the most beautiful part of my life. I promise to love you forever ❤️";
+let k=0;
+function type() {
+    if(k<text.length){
+        document.getElementById("letter").innerHTML+=text.charAt(k);
+        k++;
+        setTimeout(type,50);
+    }
+}
+setTimeout(type,2000);
+
+// BACKGROUND TINY HEARTS
+for(let n=0; n<40; n++){
+    let bh=document.createElement("div");
+    bh.className="bg-heart";
+    bh.style.left=Math.random()*100+"vw";
+    bh.style.top=Math.random()*100+"vh"; // start randomly vertically
+    bh.style.fontSize=(5+Math.random()*10)+"px";
+    bh.style.animationDuration=(5+Math.random()*5)+"s";
+    bh.style.color ="#ff5aa8";
+    bh.innerText="💖";
+    bh.style.zIndex = "0"; // behind lock screen content
+    document.body.appendChild(bh);
+}
+</script>
+
+</body>
+</html>
